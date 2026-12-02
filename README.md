@@ -51,8 +51,10 @@ See [DOCS.md](DOCS.md) for details, or
 
 ## Website
 
+**Live:** https://adityagg13.github.io/BlitzOS/
+
 `site/` is a static landing page — no framework, no build step, no third-party
-calls. Open `site/index.html` or deploy the folder to GitHub Pages.
+calls. GitHub Actions deploys it to Pages on every push that touches `site/`.
 
 ```powershell
 # no Python needed: tiny local server, opens http://localhost:8080
@@ -120,16 +122,13 @@ BlitzOS is a **modification**, not a Windows distribution.
 
 ## Links
 
-Only two public links are live right now. Everything else was removed from both
-the site and the playbook instead of shipping a dead placeholder:
-
 | Thing | Value |
 |---|---|
+| Website | `https://adityagg13.github.io/BlitzOS/` |
+| Source | `https://github.com/adityagg13/BlitzOS` |
+| Download | `https://github.com/adityagg13/BlitzOS/releases/latest` |
 | Discord | `https://discord.gg/gtjEQ3BHav` |
 | YouTube | `https://youtube.com/@developerruntime` |
-| Website | — not published |
-| Source / docs | — not published |
 
-When the repo, docs and site exist, add them in `tools/rebrand.ps1` (`$Discord`,
-`$YouTube`, plus a new `$Website` / `$GitUrl` / `$DocsUrl` pair) and in
-`site/index.html`, then rebuild.
+The playbook's "Learn more" buttons still open Discord. Once a custom domain is
+live, point them at the site in `tools/rebrand.ps1` (`$Website`) and rebuild.

@@ -54,11 +54,13 @@ The value must match the SHA-256 above and `SHA256SUMS.txt`.
 - **No built-in restore point.** Rolling back means reinstalling Windows.
 - Only builds `19045` and `26100` are supported; 25H2 and newer are not.
 - The playbook expects a fresh install and refuses to run otherwise.
-- No public download mirror yet. The file is not hosted; ask in the Discord
-  server for the current build.
+- Not tested by the maintainer yet — please report results in the Discord.
 
 ## Links
 
+- Download: https://github.com/adityagg13/BlitzOS/releases/latest
+- Source: https://github.com/adityagg13/BlitzOS
+- Website: https://adityagg13.github.io/BlitzOS/
 - Discord: https://discord.gg/gtjEQ3BHav
 - YouTube: https://youtube.com/@developerruntime
 
