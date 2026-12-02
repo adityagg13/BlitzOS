@@ -84,6 +84,10 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -Fresh
 Output: `dist\BlitzOS_v1.0.0.apbx` — a password-protected zip (password `malte`,
 as AME expects). `dist\SHA256SUMS.txt` has the matching hash.
 
+CI (`.github/workflows/build.yml`) rebuilds on a `v*` tag or manual run and
+uploads the package as a workflow artifact. Publishing the GitHub release stays
+manual so the notes and hash always match the file you tested.
+
 ### Layout
 
 ```
