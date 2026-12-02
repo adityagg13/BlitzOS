@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlitzOS — One pass. A faster Windows.</title>
+<meta name="description" content="BlitzOS is a single AME Wizard playbook for Windows 10 22H2 and Windows 11 24H2. Strip the bloat, close the telemetry defaults, cut the background load — then flip any of it back.">
+<meta name="theme-color" content="#070B12">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="BlitzOS — One pass. A faster Windows.">
+<meta property="og:description" content="A single playbook for Windows 10 22H2 and Windows 11 24H2. Debloat, privacy and performance — with a way back.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BlitzOS">
+<meta property="og:image" content="assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BlitzOS — One pass. A faster Windows.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BlitzOS — One pass. A faster Windows.">
+<meta name="twitter:description" content="A single playbook for Windows 10 22H2 and Windows 11 24H2. Debloat, privacy and performance — with a way back.">
+<meta name="twitter:image" content="assets/img/og.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/logo-512.png">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <div class="gridmask"></div>
+</div>
+
+<!-- ================================================================ nav -->
+<header class="nav-shell">
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="BlitzOS home">
+      <span class="brand-badge">
+        <svg viewBox="0 0 512 512" aria-hidden="true">
+          <defs>
+            <linearGradient id="bolt-nav" x1=".15" y1="0" x2=".9" y2="1">
+              <stop offset="0" stop-color="#8FB6FF"/><stop offset=".5" stop-color="#4F8DFF"/><stop offset="1" stop-color="#7C6CFF"/>
+            </linearGradient>
+          </defs>
+          <polygon points="312,22 100,300 231,300 190,490 434,220 289,220 348,22" fill="url(#bolt-nav)"/>
+        </svg>
+      </span>
+      <span class="brand-name">BlitzOS</span>
+    </a>
+
+    <nav class="nav-links" id="navmenu" aria-label="Sections">
+      <a href="#what">What it does</a>
+      <a href="#how">How it works</a>
+      <a href="#inside">Inside the pass</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navmenu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <a class="btn btn-light nav-cta" href="https://discord.gg/gtjEQ3BHav" target="_blank" rel="noopener">
+      Discord
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================== hero -->
+  <section class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="eyebrow-pill reveal">
+      <span class="pulse"></span>
+      <span class="mono">v1.0.0</span>
+      <span class="sep"></span>
+      <span>Windows 10 &amp; 11</span>
+    </div>
+
+    <h1 class="reveal" style="--d:.05s">One pass.<br>A <span class="grad">faster Windows.</span></h1>
+
+    <p class="lede reveal" style="--d:.1s">
+      BlitzOS is a single AME Wizard playbook for Windows 10 22H2 and Windows 11 24H2.
+      Strip the bloat, close the telemetry defaults, cut the background load — then
+      flip any part of it back from one folder on your desktop.
+    </p>
+
+    <div class="hero-actions reveal" style="--d:.15s">
+      <a class="btn btn-light" href="https://discord.gg/gtjEQ3BHav" target="_blank" rel="noopener">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>
+        Get it on Discord
+      </a>
+      <a class="btn btn-ghost" href="#inside">
+        See what it changes
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <!-- product mockup -->
+    <div class="mock reveal" style="--d:.22s" aria-hidden="true">
+      <div class="mock-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="mock-title">Playbook run</span>
+        <span class="pill pill-blue">Windows 11 · 24H2</span>
+        <span class="mock-right"><i class="live"></i>running</span>
+      </div>
+
+      <div class="mock-body">
+        <aside class="mock-side">
+          <div class="side-head">Stages</div>
+          <div class="side-item on"><span class="si"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>Debloat</span><span>appx · apps</span></div>
+          <div class="side-item"><span class="si"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg>Privacy</span><span>policies</span></div>
+          <div class="side-item"><span class="si"><svg class="i" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-5"/></svg>Performance</span><span>services</span></div>
+          <div class="side-item"><span class="si"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="17" cy="18" r="2.5"/></svg>Look &amp; feel</span><span>theme</span></div>
+          <div class="side-foot"><span class="dot-sm"></span>Fresh install · no AV</div>
+        </aside>
+
+        <div class="mock-main">
+          <div class="mock-stats">
+            <div class="mstat"><b>2</b><span>supported builds</span></div>
+            <div class="mstat"><b>180</b><span>tweak files</span></div>
+            <div class="mstat"><b>6.7 MB</b><span>package</span></div>
+          </div>
+
+          <div class="prog">
+            <div class="prog-top"><span>Debloat</span><span class="mono">done</span></div>
+            <div class="bar"><i style="width:100%"></i></div>
+          </div>
+          <div class="prog">
+            <div class="prog-top"><span>Privacy</span><span class="mono">done</span></div>
+            <div class="bar"><i style="width:100%"></i></div>
+          </div>
+          <div class="prog is-active">
+            <div class="prog-top"><span>Performance</span><span class="mono">72%</span></div>
+            <div class="bar"><i style="width:72%"></i></div>
+          </div>
+          <div class="prog is-queued">
+            <div class="prog-top"><span>Look &amp; feel</span><span class="mono">queued</span></div>
+            <div class="bar"><i style="width:0%"></i></div>
+          </div>
+
+          <div class="mock-note"><span class="dot-sm"></span>Every change stays toggleable in <b>Blitz</b> after the pass.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================== built for -->
+  <section class="builtfor">
+    <p>Built for</p>
+    <ul>
+      <li>AME Wizard</li>
+      <li>Windows 10</li>
+      <li>Windows 11</li>
+      <li>PowerShell</li>
+      <li>7-Zip</li>
+      <li>GPL-3.0</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ what it does -->
+  <section class="section" id="what">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What one pass does</span>
+        <h2>Debloat, privacy, performance<br class="lg"> — with a way back</h2>
+        <p>Four things, done properly instead of pretending to do everything. Every change is
+           gated to your exact build, and nothing is hidden from you afterwards.</p>
+      </div>
+
+      <div class="bento">
+        <!-- 1 -->
+        <article class="bcard reveal">
+          <div class="bvis">
+            <div class="mini">
+              <div class="vrow"><span class="vdot"></span><span class="vname">Windows 10 · 19045</span><span class="vtag ok">pass applied</span></div>
+              <div class="vrow"><span class="vdot"></span><span class="vname">Windows 11 · 26100</span><span class="vtag ok">pass applied</span></div>
+              <div class="vrow"><span class="vdot dim"></span><span class="vname">Any other build</span><span class="vtag no">refused</span></div>
+            </div>
+          </div>
+          <div class="bcopy">
+            <h3>One playbook, both builds</h3>
+            <p>Per-module build gates: Windows 10-only tweaks stay off on 11, and Windows 11-only
+               tweaks stay off on 10. An unknown build is refused instead of half-applied.</p>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="bcard reveal" style="--d:.06s">
+          <div class="bvis">
+            <div class="chips">
+              <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>Store apps</span>
+              <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>Games</span>
+              <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>Drivers</span>
+              <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>Printers</span>
+              <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>Bluetooth</span>
+              <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>DirectX</span>
+              <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>Anti-cheat</span>
+            </div>
+          </div>
+          <div class="bcopy">
+            <h3>Your apps still work</h3>
+            <p>Store apps, games, drivers and peripherals keep working. Edge and Snipping Tool are
+               optional, and both can be reinstalled whenever you want them back.</p>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="bcard reveal">
+          <div class="bvis">
+            <div class="mini">
+              <div class="trow"><span>Defender</span><span class="switch on"></span></div>
+              <div class="trow"><span>Automatic updates</span><span class="switch"></span></div>
+              <div class="trow"><span>Hibernation</span><span class="switch"></span></div>
+              <div class="trow"><span>Core isolation</span><span class="switch"></span></div>
+            </div>
+          </div>
+          <div class="bcopy">
+            <h3>Reversible by design</h3>
+            <p>Every tweak lives in the <span class="code">Blitz</span> folder on your desktop with
+               an on/off switch. Change your mind in ten seconds, no reinstall and no scripts.</p>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="bcard reveal" style="--d:.06s">
+          <div class="bvis">
+            <div class="codewin">
+              <div class="codebar"><i></i><i></i><i></i><span>explorer</span></div>
+<pre><code><span class="cm"># everything stays readable after the pass</span>
+Blitz\
+  ├─ 1. Software
+  ├─ 4. Interface Tweaks
+  ├─ 6. Advanced Configuration
+  └─ 7. Security</code></pre>
+            </div>
+          </div>
+          <div class="bcopy">
+            <h3>Nothing hidden</h3>
+            <p>Plain YAML, PowerShell and <span class="code">.reg</span> files all the way down.
+               Open a switch, read it, flip it — GPL-3.0 keeps the whole kit yours.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= how it works -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>From download to a quieter machine</h2>
+        <p>Three steps. No account, no installer, no hidden telemetry of our own.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <div class="step-vis">
+            <div class="filecard">
+              <span class="ficon"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v10m0 0 4-4m-4 4-4-4M6 17v2h12v-2"/></svg></span>
+              <span class="fmeta"><b>BlitzOS_v1.0.0.apbx</b><span>6.7 MB · playbook</span></span>
+            </div>
+          </div>
+          <span class="step-n">01</span>
+          <h3>Grab the .apbx</h3>
+          <p>Pick the playbook up in the BlitzOS Discord and open it in AME Wizard via
+             <em>Playbooks → Open</em>. No install, no account, nothing running in the background.</p>
+        </article>
+
+        <article class="step reveal" style="--d:.06s">
+          <div class="step-vis">
+            <div class="optlist">
+              <div class="opt"><span>Defender</span><b class="on-text">on</b></div>
+              <div class="opt"><span>Automatic updates</span><b>off</b></div>
+              <div class="opt"><span>Core isolation</span><b>off</b></div>
+              <div class="opt"><span>Browser</span><b>Brave</b></div>
+            </div>
+          </div>
+          <span class="step-n">02</span>
+          <h3>Pick your options</h3>
+          <p>Defender, updates, mitigations, hibernation, core isolation, Edge and your browser.
+             Sensible defaults, all of them yours to change.</p>
+        </article>
+
+        <article class="step reveal" style="--d:.12s">
+          <div class="step-vis">
+            <div class="rundone">
+              <div class="prog-top"><span>Applying changes</span><span class="mono">100%</span></div>
+              <div class="bar"><i style="width:100%"></i></div>
+              <div class="rundone-foot"><span class="dot-sm"></span>reboot when ready</div>
+            </div>
+          </div>
+          <span class="step-n">03</span>
+          <h3>Apply, then reboot</h3>
+          <p>Roughly ten minutes and one restart later you land on a quieter machine — with a
+             <span class="code">Blitz</span> folder holding every switch.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================== inside -->
+  <section class="section" id="inside">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Inside the pass</span>
+        <h2>What actually changes</h2>
+        <p>No placebo switches. These are the areas that get touched, and each one stays
+           adjustable afterwards.</p>
+      </div>
+
+      <div class="inside reveal">
+        <div class="tabs" role="tablist" aria-label="Modules">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="p-debloat" id="t-debloat">
+            <span class="tab-i"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span>
+            <span><b>Debloat</b><small>appx · apps</small></span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-privacy" id="t-privacy">
+            <span class="tab-i"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg></span>
+            <span><b>Privacy</b><small>policies</small></span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-perf" id="t-perf">
+            <span class="tab-i"><svg class="i" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-5"/></svg></span>
+            <span><b>Performance</b><small>services</small></span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-look" id="t-look">
+            <span class="tab-i"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="17" cy="18" r="2.5"/></svg></span>
+            <span><b>Look &amp; feel</b><small>theme</small></span>
+          </button>
+
+          <div class="tab-foot"><span class="dot-sm"></span>applies per build</div>
+        </div>
+
+        <div class="panels">
+          <div class="panel" id="p-debloat" role="tabpanel" aria-labelledby="t-debloat">
+            <div class="panel-head"><b>Debloat</b><span>What gets removed, item by item.</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Teams and Copilot<span class="tag">APP</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Cortana<span class="tag">APP</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Clipchamp, Spotify, Disney+<span class="tag">APPX</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Reserved storage<span class="tag">POLICY</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Delivery optimisation<span class="tag">SERVICE</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Scheduled tasks<span class="tag">TASK</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Unused security pages<span class="tag">SHELL</span></div>
+          </div>
+
+          <div class="panel" id="p-privacy" role="tabpanel" aria-labelledby="t-privacy" hidden>
+            <div class="panel-head"><b>Privacy</b><span>Telemetry, IDs and tracking — off by default.</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Telemetry service<span class="tag">SERVICE</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Diagnostic tracing<span class="tag">POLICY</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Advertising ID<span class="tag">POLICY</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Activity history and feed<span class="tag">POLICY</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Input and speech telemetry<span class="tag">POLICY</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Error reporting<span class="tag">SERVICE</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>App permissions<span class="tag">POLICY</span></div>
+          </div>
+
+          <div class="panel" id="p-perf" role="tabpanel" aria-labelledby="t-perf" hidden>
+            <div class="panel-head"><b>Performance</b><span>Less background load, shorter waits.</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Background services<span class="tag">SERVICE</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Startup delay and shutdown waits<span class="tag">TASK</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Game Bar and DVR<span class="tag">POLICY</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Timer resolution<span class="tag">TASK</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>MMCSS and priorities<span class="tag">SYSTEM</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>NTFS, paging and prefetch<span class="tag">SYSTEM</span></div>
+          </div>
+
+          <div class="panel" id="p-look" role="tabpanel" aria-labelledby="t-look" hidden>
+            <div class="panel-head"><b>Look &amp; feel</b><span>Yours, and only yours.</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Dark theme<span class="tag">THEME</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Wallpapers and lock screen<span class="tag">ASSET</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Taskbar and Start menu<span class="tag">SHELL</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>File Explorer tweaks<span class="tag">SHELL</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Mouse acceleration off<span class="tag">INPUT</span></div>
+            <div class="prow"><span class="pcheck"><svg class="i" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>Boot entry and OEM info<span class="tag">BRAND</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ look -->
+  <section class="section" id="look">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Look &amp; feel</span>
+        <h2>It should look like yours</h2>
+        <p>Five wallpapers, a matching lock screen and a dark theme that ships enabled. Every one
+           of them is a switch in Settings, not a lock-in.</p>
+      </div>
+
+      <div class="gallery reveal">
+        <figure class="shot">
+          <div class="shot-img"><img src="assets/img/wall-dark.jpg" alt="BlitzOS dark wallpaper with the lightning mark" width="1440" height="810" decoding="async"></div>
+          <figcaption><b>Blitz Dark</b><span>applied by default · 3840 × 2160</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-img"><img src="assets/img/wall-rings-dark.jpg" alt="BlitzOS rings wallpaper" width="1440" height="810" decoding="async"></div>
+          <figcaption><b>Blitz Rings</b><span>alternate · 3840 × 2160</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-img"><img src="assets/img/lockscreen.jpg" alt="BlitzOS lock screen with the mark and wordmark" width="1440" height="810" decoding="async"></div>
+          <figcaption><b>Lock screen</b><span>1920 × 1080 · matches the theme</span></figcaption>
+        </figure>
+      </div>
+
+      <p class="gallery-note reveal">Also included: <b>Blitz Light</b> · <b>Rings Light</b> · <b>Solid</b> — pick one from Settings → Personalisation.</p>
+    </div>
+  </section>
+
+  <!-- =============================================================== stats -->
+  <section class="stats-sec">
+    <div class="wrap stats">
+      <div class="stat reveal"><b data-count="2">2</b><span>playbook for both<br>operating systems</span></div>
+      <div class="stat reveal" style="--d:.05s"><b data-count="180">180</b><span>tweak files, each one<br>toggleable afterwards</span></div>
+      <div class="stat reveal" style="--d:.1s"><b>6.7<span class="unit">MB</span></b><span>the whole package —<br>no ISO redistributed</span></div>
+      <div class="stat reveal" style="--d:.15s"><b>100<span class="unit">%</span></b><span>open source under<br>GPL-3.0</span></div>
+    </div>
+  </section>
+
+  <!-- ================================================================= faq -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Questions</span>
+        <h2>Answers, not marketing</h2>
+      </div>
+
+      <div class="faq reveal">
+        <details open>
+          <summary>What is BlitzOS, exactly?<span class="faq-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>One AME Wizard playbook (<span class="code">.apbx</span>). It carries the debloat, privacy,
+             performance and appearance changes, applies them to a fresh Windows install, and leaves
+             a folder of switches on your desktop. It is not an operating system image and it does not
+             touch activation.</p>
+        </details>
+        <details>
+          <summary>Which Windows versions are supported?<span class="faq-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Windows 10 22H2, build <span class="code">19045</span>, and Windows 11 24H2, build
+             <span class="code">26100</span>. Anything else is refused rather than half-applied. Check
+             yours with <span class="code">winver</span>.</p>
+        </details>
+        <details>
+          <summary>Can I undo a pass?<span class="faq-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Individual tweaks, yes — everything lives in the <span class="code">Blitz</span> folder with a
+             switch. A full rollback to stock Windows means reinstalling Windows: BlitzOS deletes restore
+             points on purpose so nobody tries a half-revert. Treat it as a commitment.</p>
+        </details>
+        <details>
+          <summary>Does it need an internet connection?<span class="faq-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Yes. Setup pulls a few helper tools, and a laptop must be plugged in so it cannot suspend
+             mid-pass. No account or sign-in is needed anywhere.</p>
+        </details>
+        <details>
+          <summary>Will it break Windows Update or Defender?<span class="faq-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Both stay your choice. Defender is on by default; automatic updates start off but can be
+             turned back on from the folder, and nothing removes the servicing stack. Windows Update
+             itself keeps working.</p>
+        </details>
+        <details>
+          <summary>Will it break my games or anti-cheat?<span class="faq-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Defaults keep what anti-cheat needs. If a game wants memory integrity, switch core isolation
+             back on from <span class="code">Blitz → 7. Security</span>.</p>
+        </details>
+        <details>
+          <summary>Is it free?<span class="faq-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Yes, and it stays free. BlitzOS is GPL-3.0 and ships as plain source — every tweak,
+             every script and every wallpaper is there to read.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ download -->
+  <section class="dl-sec">
+    <div class="download reveal">
+      <div class="dl-glow" aria-hidden="true"></div>
+      <span class="eyebrow">Get it</span>
+      <h2>Get BlitzOS</h2>
+      <p>v1.0.0 is free under GPL-3.0. The playbook, updates and support live in the
+         BlitzOS Discord — that's the only place it ships from right now.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="https://discord.gg/gtjEQ3BHav" target="_blank" rel="noopener">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>
+          Join the Discord
+        </a>
+        <a class="btn btn-ghost" href="https://ameliorated.io" target="_blank" rel="noopener">
+          Get AME Wizard
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+      <p class="dl-fine">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg>
+        Fresh install only · 19045 / 26100 · activation untouched
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- =============================================================== footer -->
+<footer class="footer">
+  <div class="wrap fgrid">
+    <div class="fbrand">
+      <a class="brand" href="#top">
+        <span class="brand-badge">
+          <svg viewBox="0 0 512 512" aria-hidden="true">
+            <polygon points="312,22 100,300 231,300 190,490 434,220 289,220 348,22" fill="url(#bolt-nav)"/>
+          </svg>
+        </span>
+        <span class="brand-name">BlitzOS</span>
+      </a>
+      <p>One AME Wizard playbook for Windows 10 and 11. Fast by default, reversible by design,
+         open source all the way down.</p>
+    </div>
+
+    <nav class="fcol" aria-label="Playbook">
+      <h3 class="fcol-title">Playbook</h3>
+      <a href="#what">What it does</a>
+      <a href="#how">How it works</a>
+      <a href="#inside">Inside the pass</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <nav class="fcol" aria-label="Get it">
+      <h3 class="fcol-title">Get it</h3>
+      <a href="https://discord.gg/gtjEQ3BHav" target="_blank" rel="noopener">Download</a>
+      <a href="https://ameliorated.io" target="_blank" rel="noopener">AME Wizard</a>
+      <a href="#faq">Requirements</a>
+    </nav>
+
+    <nav class="fcol" aria-label="Community">
+      <h3 class="fcol-title">Community</h3>
+      <a href="https://discord.gg/gtjEQ3BHav" target="_blank" rel="noopener">Discord server</a>
+      <a href="https://youtube.com/@developerruntime" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+  </div>
+
+  <div class="wrap fbottom">
+    <p>© <span id="year">2026</span> BlitzOS · GPL-3.0 · Not affiliated with Microsoft.
+       “Windows” is a trademark of Microsoft Corporation, used only to describe compatibility.</p>
+    <div class="socials">
+      <a href="https://discord.gg/gtjEQ3BHav" target="_blank" rel="noopener" aria-label="Discord">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.3 5.3A16.5 16.5 0 0 0 15.2 4l-.3.6a12.3 12.3 0 0 1 3.5 1.1 11.6 11.6 0 0 0-12.8 0A12.3 12.3 0 0 1 9 4.6L8.8 4a16.5 16.5 0 0 0-4 1.3C2.2 9.1 1.5 12.8 1.8 16.4a16.7 16.7 0 0 0 5 2.5l1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 10 0l.4.3c-.5.3-1.1.5-1.7.8l1 1.7a16.7 16.7 0 0 0 5-2.5c.4-4.2-.7-7.9-2.9-11.1zM8.7 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>
+      </a>
+      <a href="https://youtube.com/@developerruntime" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

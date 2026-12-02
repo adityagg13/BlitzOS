@@ -1,0 +1,60 @@
+name: build
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  playbook:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: ver
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF -like 'refs/tags/v*') {
+            $v = $env:GITHUB_REF -replace '^refs/tags/v', ''
+          } else {
+            $v = '1.0.0'
+          }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Build playbook
+        shell: powershell
+        run: .\build.ps1 -Fresh -Version ${{ steps.ver.outputs.version }}
+
+      - name: Write checksums
+        shell: pwsh
+        run: |
+          $file = "dist/BlitzOS_v${{ steps.ver.outputs.version }}.apbx"
+          if (!(Test-Path $file)) { throw "Missing $file" }
+          $hash = (Get-FileHash $file -Algorithm SHA256).Hash
+          "$hash  $(Split-Path $file -Leaf)" | Set-Content "dist/SHA256SUMS.txt" -Encoding ascii
+          Get-Content "dist/SHA256SUMS.txt"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlitzOS_v${{ steps.ver.outputs.version }}
+          path: |
+            dist/*.apbx
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.apbx
+            dist/SHA256SUMS.txt
+          generate_release_notes: true

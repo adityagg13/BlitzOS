@@ -1,0 +1,19 @@
+# build output
+/blitz/
+/dist/
+*.apbx
+
+# upstream source (fetched automatically by build.ps1)
+/atlas-src/
+/atlas-*.zip
+
+# os / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# local temp
+*.log
+*.tmp
