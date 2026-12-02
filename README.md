@@ -44,6 +44,9 @@ BlitzOS is applied **on top of a clean Windows install**. It does not ship Windo
 > Requirements are enforced by the playbook: fresh install, no pending updates,
 > no third-party antivirus, internet connection, laptop plugged in.
 
+This 1.0.0 build has **not been tested by the maintainer yet**. If you are the
+first to run it, follow [TESTING.md](TESTING.md) and report the result.
+
 See [DOCS.md](DOCS.md) for details, or
 [RELEASE_NOTES_v1.0.0.md](RELEASE_NOTES_v1.0.0.md) for the release summary.
 

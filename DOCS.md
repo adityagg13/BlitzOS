@@ -111,5 +111,6 @@ reinstall Windows. There is no in-place revert - same as AtlasOS.
 | `RELEASE_NOTES_v1.0.0.md` | Text for the GitHub release |
 | `CONTRIBUTING.md` | How to build and submit changes |
 | `SECURITY.md` | How to report a vulnerability |
+| `TESTING.md` | First-install checklist for both Windows builds |
 | `NOTICE` | Attribution and third-party licences |
 | `site/README.md` | Landing page structure and deploy steps |
