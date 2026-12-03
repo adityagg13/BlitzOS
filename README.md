@@ -115,4 +115,5 @@ BlitzOS is a **modification**, not a Windows distribution.
 | YouTube | `https://youtube.com/@developerruntime` |
 | Instagram | `https://www.instagram.com/aditya.gg13` |
 
-The playbook's `Blitz` desktop folder links to these four plus the GitHub repo.
+The playbook's `Blitz` desktop folder links to Discord, YouTube, Instagram and
+the GitHub repo.
