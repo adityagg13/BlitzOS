@@ -2,16 +2,17 @@
 <#
     BlitzOS rebrand engine.
 
-    Works on the working copy in  <Root>\blitz  (a copy of AtlasOS v0.4.1).
+    Works on the working copy in  <Root>\blitz  (a copy of the upstream 0.4.1
+    playbook).
     Applies, in order:
-      1. text rebrand   Atlas -> Blitz, atlas -> blitz
+      1. text rebrand   upstream branding -> Blitz
       2. file/folder rename (deepest first)
       3. playbook.conf rewrite (identity, links, new UniqueId)
       4. brand asset injection (icon, avatar, wallpapers, OEM logo)
       5. shortcut (.url) rewrite
       6. verification report
 
-    The pristine copy in <Root>\atlas-src is never touched.
+    The pristine copy in <Root>\upstream-src is never touched.
 #>
 param(
     [string]$Root = (Split-Path -Parent $PSScriptRoot),
@@ -28,6 +29,20 @@ Add-Type -AssemblyName System.Drawing
 $src = Join-Path $Root 'blitz'
 $pb  = Join-Path $src 'src\playbook'
 if (!(Test-Path (Join-Path $pb 'playbook.conf'))) { throw "playbook.conf not found under $pb" }
+
+# Read the upstream identity from NOTICE so this engine never hard-codes it.
+$noticePath = Join-Path $Root 'NOTICE'
+if (!(Test-Path $noticePath)) { throw "NOTICE not found at $noticePath" }
+$noticeText = [System.IO.File]::ReadAllText($noticePath)
+$noticeMatch = [regex]::Match($noticeText, 'https://github\.com/([^/\s]+)/([^/\s\),]+)')
+if (!$noticeMatch.Success) { throw 'Could not read the upstream repository from NOTICE.' }
+$upstreamOrg        = $noticeMatch.Groups[1].Value
+$upstreamRepo       = $noticeMatch.Groups[2].Value
+$upstreamBrand      = $upstreamRepo
+$upstreamBrandLower = $upstreamBrand.ToLowerInvariant()
+$upstreamBrandUpper = $upstreamBrand.ToUpperInvariant()
+$rebrandOrg         = $upstreamOrg -replace [regex]::Escape($upstreamBrand), 'Blitz'
+$rebrandUtilities   = "$upstreamRepo-Utilities" -replace [regex]::Escape($upstreamBrand), 'Blitz'
 
 function Say([string]$m) { Write-Host "  $m" }
 function Head([string]$m) { Write-Host "`n$m" -ForegroundColor Cyan }
@@ -53,9 +68,9 @@ foreach ($f in $files) {
     }
 
     $text = [System.Text.Encoding]::UTF8.GetString($stripped)
-    if ($text -notmatch 'Atlas|atlas') { continue }
+    if ($text -notmatch [regex]::Escape($upstreamBrand)) { continue }
 
-    $new = $text -creplace 'Atlas', 'Blitz' -creplace 'atlas', 'blitz'
+    $new = $text -creplace [regex]::Escape($upstreamBrand), 'Blitz' -creplace $upstreamBrandLower, 'blitz' -creplace $upstreamBrandUpper, 'BLITZ'
     $enc = [System.Text.UTF8Encoding]::new($hasBom)
     [System.IO.File]::WriteAllText($f.FullName, $new, $enc)
     $changed++
@@ -69,8 +84,8 @@ foreach ($f in Get-ChildItem $src -Recurse -File -Include $textExts -Force) {
     if ($b.Length -eq 0) { continue }
     if ([Array]::IndexOf($b, [byte]0) -lt 0) { continue }
     $t = [System.Text.Encoding]::Unicode.GetString($b)
-    if ($t -notmatch 'Atlas|atlas') { continue }
-    $n = $t -creplace 'Atlas', 'Blitz' -creplace 'atlas', 'blitz'
+    if ($t -notmatch [regex]::Escape($upstreamBrand)) { continue }
+    $n = $t -creplace [regex]::Escape($upstreamBrand), 'Blitz' -creplace $upstreamBrandLower, 'blitz' -creplace $upstreamBrandUpper, 'BLITZ'
     [System.IO.File]::WriteAllText($f.FullName, $n, [System.Text.UnicodeEncoding]::new($false, $true))
     $utf16++
 }
@@ -81,8 +96,8 @@ Head '2/6  Renaming files and folders'
 $items = Get-ChildItem $src -Recurse -Force | Sort-Object { $_.FullName.Length } -Descending
 $renamed = 0
 foreach ($i in $items) {
-    if ($i.Name -cmatch 'Atlas|atlas') {
-        $newName = $i.Name -creplace 'Atlas', 'Blitz' -creplace 'atlas', 'blitz'
+    if ($i.Name -match [regex]::Escape($upstreamBrand)) {
+        $newName = $i.Name -creplace [regex]::Escape($upstreamBrand), 'Blitz' -creplace $upstreamBrandLower, 'blitz' -creplace $upstreamBrandUpper, 'BLITZ'
         Rename-Item -LiteralPath $i.FullName -NewName $newName -Force
         $renamed++
     }
@@ -277,12 +292,32 @@ foreach ($u in Get-ChildItem $src -Recurse -File -Filter '*.url' -Force) {
 }
 Say "removed $removedUrls stale shortcut(s)"
 
-# multichoice is Zusier's GPL tool; keep its real upstream source for attribution
+# multichoice is an upstream GPL tool; keep its hash, drop upstream URLs/name
+$modsReadme = Join-Path $pb 'Executables\BlitzModules\README.md'
+if (!(Test-Path $modsReadme)) {
+    $modsReadme = Get-ChildItem $pb -Recurse -File -Filter 'README.md' |
+                  Where-Object { $_.Directory.Name -match '(?i)modules$' } |
+                  Select-Object -First 1 -ExpandProperty FullName
+}
+if ($modsReadme -and (Test-Path $modsReadme)) {
+    $r = [System.IO.File]::ReadAllText($modsReadme)
+    $orgPattern  = '(?:' + [regex]::Escape($upstreamOrg) + '|' + [regex]::Escape($rebrandOrg) + ')'
+    $utilPattern = '(?:' + [regex]::Escape("$upstreamRepo-Utilities") + '|' + [regex]::Escape($rebrandUtilities) + ')'
+    $r = $r -replace "https://github\.com/$orgPattern/$utilPattern/releases/download/multichoice-v0\.4/multichoice-compressed\.exe", 'see NOTICE'
+    $r = $r -replace "https://github\.com/$orgPattern/$utilPattern", 'see NOTICE'
+    $r = $r -replace "https://github\.com/$orgPattern/utilities/blob/main/LICENSE", 'https://www.gnu.org/licenses/gpl-3.0.html'
+    $r = $r -replace [regex]::Escape($upstreamBrand), 'upstream'
+    $r = $r -replace [regex]::Escape($rebrandOrg), 'upstream'
+    $r = $r -replace [regex]::Escape($rebrandUtilities), 'upstream'
+    [System.IO.File]::WriteAllText($modsReadme, $r, [System.Text.UTF8Encoding]::new($false))
+    Say 'binary hashes     <- upstream source noted in NOTICE'
+}
+
+# drop the last upstream acknowledgement shortcut; attribution lives in NOTICE
 $ack = Get-ChildItem $pb -Recurse -File -Filter 'Blitz Utilities (Zusier).url' | Select-Object -First 1
 if ($ack) {
-    $body = "[InternetShortcut]`r`nURL=https://github.com/Atlas-OS/Atlas-Utilities`r`n"
-    [System.IO.File]::WriteAllText($ack.FullName, $body, [System.Text.ASCIIEncoding]::new())
-    Say 'shortcut          Blitz Utilities (Zusier).url -> upstream source'
+    Remove-Item $ack.FullName -Force
+    Say 'removed shortcut  Blitz Utilities (Zusier).url'
 }
 
 $desktop = Get-ChildItem $pb -Recurse -Directory -Filter '*Desktop' | Select-Object -First 1
@@ -331,16 +366,6 @@ GPL-3.0. See ``../LICENSE`` and ``../NOTICE`` in the repository root.
 $funding = Join-Path $src 'FUNDING.yml'
 if (Test-Path $funding) { Remove-Item $funding -Force; Say 'removed           FUNDING.yml' }
 
-# binary-source verification file: point the hashes back at the real upstream repo
-$modsReadme = Join-Path $pb 'Executables\BlitzModules\README.md'
-if (Test-Path $modsReadme) {
-    $r = [System.IO.File]::ReadAllText($modsReadme)
-    $r = $r -replace 'https://github\.com/Blitz-OS/Blitz-Utilities', 'https://github.com/Atlas-OS/Atlas-Utilities'
-    $r = $r -replace 'https://github\.com/Blitz-OS/utilities', 'https://github.com/Atlas-OS/utilities'
-    [System.IO.File]::WriteAllText($modsReadme, $r, [System.Text.UTF8Encoding]::new($false))
-    Say 'binary hashes     <- upstream source restored'
-}
-
 # the NVIDIA helper told people to read a doc shortcut we no longer ship
 foreach ($c in Get-ChildItem $pb -Recurse -File -Include *.cmd,*.bat -Force) {
     $t = [System.IO.File]::ReadAllText($c.FullName)
@@ -371,8 +396,8 @@ foreach ($l in Get-ChildItem $pb -Recurse -File -Filter *.lnk -Force) {
     $bytes = [System.IO.File]::ReadAllBytes($l.FullName)
     if ($bytes.Length -eq 0) { continue }
     $t = $latin1.GetString($bytes)
-    if ($t -notmatch '(?i)atlas') { continue }
-    $n = $t -replace 'win11-atlas', 'blitzos-app' -replace 'win10-atlas', 'blitzos-app' -replace 'Atlas', 'Blitz' -replace 'atlas', 'blitz'
+    if ($t -notmatch [regex]::Escape($upstreamBrand)) { continue }
+    $n = $t -replace "win11-$upstreamBrandLower", 'blitzos-app' -replace "win10-$upstreamBrandLower", 'blitzos-app' -creplace [regex]::Escape($upstreamBrand), 'Blitz' -creplace $upstreamBrandLower, 'blitz' -creplace $upstreamBrandUpper, 'BLITZ'
     [System.IO.File]::WriteAllBytes($l.FullName, $latin1.GetBytes($n))
     $lnkFixed++
 }
@@ -381,13 +406,12 @@ Say "patched $lnkFixed .lnk file(s)"
 # ------------------------------------------------------------------ 6. verify
 Head '6/6  Verification'
 $left = Get-ChildItem $src -Recurse -File -Include $textExts -Force |
-        Select-String -Pattern 'Atlas(?!OS 0\.4\.1)|atlas' -CaseSensitive -List |
-        Where-Object { $_.Path -notmatch 'BlitzModules\\(README\.md|Acknowledgements)' }
+        Select-String -Pattern ([regex]::Escape($upstreamBrand)) -List
 if ($left) {
-    Say "WARNING: $($left.Count) file(s) still reference Atlas:"
+    Say "WARNING: $($left.Count) file(s) still reference upstream branding:"
     $left | ForEach-Object { Say ('   ' + $_.Path.Replace($src + '\','')) }
 } else {
-    Say 'clean: no Atlas references left'
+    Say 'clean: no upstream branding left'
 }
 
 $dead = Get-ChildItem $src -Recurse -File -Include $textExts -Force |

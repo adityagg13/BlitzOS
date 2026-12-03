@@ -6,7 +6,6 @@ BlitzOS is a fast, private and lightweight Windows build. It keeps your apps,
 games and drivers working while stripping out the background noise: telemetry,
 bloatware, ads and the services nobody needs.
 
-- **Based on:** AtlasOS `v0.4.1`
 - **Supports:** Windows 10 22H2 (`19045`) and Windows 11 24H2 (`26100`)
 - **Format:** AME Wizard playbook (`.apbx`), not an ISO
 - **License:** GPL-3.0
@@ -60,7 +59,7 @@ Everything is reproducible from this repository.
 # one-shot: assets -> rebrand -> package
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 
-# or rebuild from a pristine AtlasOS 0.4.1 copy
+# or rebuild from a pristine upstream 0.4.1 copy
 powershell -ExecutionPolicy Bypass -File .\build.ps1 -Fresh
 ```
 
@@ -74,7 +73,7 @@ manual so the notes and hash always match the file you tested.
 ### Layout
 
 ```
-atlas-src/          pristine AtlasOS v0.4.1 (reference, untouched)
+upstream-src/       pristine 0.4.1 source (fetched by build.ps1)
 blitz/              working fork that gets built
 branding/           logo.svg, PNG marks, wallpapers, OEM logo
 tools/make-assets.ps1   regenerates the whole brand kit with GDI+
@@ -95,13 +94,14 @@ BlitzOS is a **modification**, not a Windows distribution.
 
 - **No Windows ISO is redistributed.** The `.apbx` contains only scripts and
   assets and runs on Windows you already own and activated.
-- BlitzOS inherits **GPL-3.0** from AtlasOS. Source is this repository.
-- Full list of changes from AtlasOS 0.4.1: [CHANGES.md](CHANGES.md).
+- BlitzOS inherits **GPL-3.0** from the upstream playbook. Source is this
+  repository.
+- Full list of changes from upstream 0.4.1: [CHANGES.md](CHANGES.md).
 - How to build and contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Report a vulnerability privately: [SECURITY.md](SECURITY.md).
 - "Windows" is a trademark of Microsoft. BlitzOS is not affiliated with
-  Microsoft or with the AtlasOS project.
-- Based on AtlasOS by the Atlas team — https://atlasos.net
+  Microsoft.
+- Upstream attribution is recorded in [NOTICE](NOTICE).
 
 ---
 

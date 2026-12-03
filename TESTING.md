@@ -51,8 +51,8 @@ Record the result of each line for both Windows versions.
 - [ ] Explorer, Settings, Wi-Fi, audio and sleep work.
 - [ ] A browser installs/opens; a game or anti-cheat still launches.
 - [ ] No shortcut points at a dead site.
-- [ ] No "Atlas" text anywhere in Settings, `winver`, the `Blitz` folder or the
-      boot menu (the GPL attribution in the source README is expected).
+- [ ] No upstream branding anywhere in Settings, `winver`, the `Blitz` folder or
+      the boot menu (the GPL attribution in `NOTICE` is expected).
 
 ### Rollback
 

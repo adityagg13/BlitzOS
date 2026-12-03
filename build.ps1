@@ -3,7 +3,7 @@
     BlitzOS one-shot build.
 
       .\build.ps1          rebuild from the existing blitz/ working copy
-      .\build.ps1 -Fresh   reset blitz/ from atlas-src/ first
+      .\build.ps1 -Fresh   reset blitz/ from upstream-src/ first
 
     Steps: assets -> rebrand -> package -> copy to dist\
 #>
@@ -18,28 +18,34 @@ $root = $PSScriptRoot
 function Step([string]$m) { Write-Host "`n=== $m ===" -ForegroundColor Cyan }
 
 # 0. upstream source + working copy
-$atlasSrc = "$root\atlas-src"
-if (!(Test-Path "$atlasSrc\src\playbook\playbook.conf")) {
-    Step 'Fetching AtlasOS 0.4.1 source'
-    $zip = "$root\atlas-0.4.1.zip"
+$upstreamSrc = "$root\upstream-src"
+if (!(Test-Path "$upstreamSrc\src\playbook\playbook.conf")) {
+    Step 'Fetching upstream 0.4.1 source'
+    $notice = Join-Path $root 'NOTICE'
+    if (!(Test-Path $notice)) { throw 'NOTICE not found; cannot determine the upstream source.' }
+    $m = [regex]::Match([System.IO.File]::ReadAllText($notice), 'https://github\.com/[^/\s]+/[^/\s\),]+')
+    if (!$m.Success) { throw 'Could not read the upstream repository from NOTICE.' }
+    $archive = "$($m.Value)/archive/refs/tags/0.4.1.zip"
+    $zip = "$root\upstream-0.4.1.zip"
     if (!(Test-Path $zip)) {
-        & curl.exe -L --retry 3 -sS -o $zip 'https://github.com/Atlas-OS/Atlas/archive/refs/tags/0.4.1.zip'
-        if ($LASTEXITCODE -ne 0) { throw 'Could not download AtlasOS 0.4.1' }
+        & curl.exe -L --retry 3 -sS -o $zip $archive
+        if ($LASTEXITCODE -ne 0) { throw 'Could not download the upstream 0.4.1 source' }
     }
     & tar.exe -xf $zip -C $root
-    if (Test-Path "$root\Atlas-0.4.1") { Rename-Item "$root\Atlas-0.4.1" $atlasSrc -Force }
-    Write-Host '  atlas-src/ ready'
+    $extracted = Get-ChildItem $root -Directory | Where-Object { $_.Name -like '*-0.4.1' } | Select-Object -First 1
+    if ($extracted) { Rename-Item $extracted.FullName $upstreamSrc -Force }
+    Write-Host '  upstream-src/ ready'
 }
 
 if ($Fresh -or !(Test-Path "$root\blitz\src\playbook\playbook.conf")) {
-    Step 'Resetting working copy from atlas-src'
+    Step 'Resetting working copy from upstream-src'
     if (Test-Path "$root\blitz") { Remove-Item "$root\blitz" -Recurse -Force }
-    Copy-Item $atlasSrc "$root\blitz" -Recurse -Force
+    Copy-Item $upstreamSrc "$root\blitz" -Recurse -Force
     Write-Host '  blitz/ reset'
 }
 
 if (!(Test-Path "$root\blitz\src\playbook\playbook.conf")) {
-    throw "Working copy missing. Run with -Fresh to create it from atlas-src/."
+    throw "Working copy missing. Run with -Fresh to create it from upstream-src/."
 }
 
 # 1. brand assets

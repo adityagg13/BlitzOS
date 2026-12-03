@@ -1,8 +1,8 @@
 # Contributing to BlitzOS
 
-Thanks for taking a look. BlitzOS is a fork of AtlasOS `0.4.1`, so the same
-rules apply: keep changes small, explain *why* a tweak exists, and never ship
-something you have not tested on a clean Windows install.
+Thanks for taking a look. BlitzOS is a fork of the upstream 0.4.1 playbook, so
+the same rules apply: keep changes small, explain *why* a tweak exists, and
+never ship something you have not tested on a clean Windows install.
 
 ## Ground rules
 
@@ -23,7 +23,7 @@ something you have not tested on a clean Windows install.
 | Manifest, requirements, options | `blitz/src/playbook/playbook.conf` |
 | Docs | `README.md`, `DOCS.md`, `CHANGES.md` |
 
-`atlas-src/` and `blitz/` are generated working copies. Edit the generators
+`upstream-src/` and `blitz/` are generated working copies. Edit the generators
 (`tools/`) or upstream source, not the generated tree, or your change will be
 lost on the next `build.ps1 -Fresh`.
 
@@ -33,7 +33,7 @@ lost on the next `build.ps1 -Fresh`.
 # assets -> rebrand -> package
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 
-# start from a pristine AtlasOS 0.4.1 copy
+# start from a pristine upstream 0.4.1 copy
 powershell -ExecutionPolicy Bypass -File .\build.ps1 -Fresh
 ```
 
@@ -61,5 +61,5 @@ restore point; rolling back means reinstalling Windows.
 
 ## Attribution
 
-BlitzOS is based on AtlasOS by the Atlas team (https://atlasos.net). If you add
-code or assets from another project, keep its licence and attribution.
+Upstream attribution is recorded in [NOTICE](NOTICE). If you add code or assets
+from another project, keep its licence and attribution.

@@ -4,8 +4,8 @@
 *.apbx
 
 # upstream source (fetched automatically by build.ps1)
-/atlas-src/
-/atlas-*.zip
+/upstream-src/
+/upstream-*.zip
 
 # os / editor noise
 Thumbs.db

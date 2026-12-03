@@ -50,8 +50,8 @@ Blitz\
   8. Troubleshooting
 ```
 
-Use **8. Troubleshooting** if something looks off. BlitzOS inherits AtlasOS's
-health checks.
+Use **8. Troubleshooting** if something looks off. BlitzOS inherits the upstream
+playbook's health checks.
 
 ### What changed visually
 
@@ -67,7 +67,7 @@ All of it is reversible from Settings -> Personalisation.
 
 ```powershell
 .\build.ps1          # rebuild from the existing blitz/ working copy
-.\build.ps1 -Fresh   # reset blitz/ from atlas-src/ and rebuild everything
+.\build.ps1 -Fresh   # reset blitz/ from upstream-src/ and rebuild everything
 ```
 
 Rebuild is quick (~30 s). The brand kit is regenerated each time from
@@ -99,14 +99,14 @@ Compare with `dist\SHA256SUMS.txt` (also attached to every GitHub release).
 ## 6. Uninstall
 
 BlitzOS is a set of Windows changes, not a separate OS. To go back to stock,
-reinstall Windows. There is no in-place revert - same as AtlasOS.
+reinstall Windows. There is no in-place revert - same as the upstream playbook.
 
 ## 7. Project files
 
 | File | What it is |
 |---|---|
 | `README.md` | Overview, install, build |
-| `CHANGES.md` | Everything different from AtlasOS 0.4.1 |
+| `CHANGES.md` | Everything different from upstream 0.4.1 |
 | `RELEASE_NOTES_v1.0.0.md` | Text for the GitHub release |
 | `CONTRIBUTING.md` | How to build and submit changes |
 | `SECURITY.md` | How to report a vulnerability |

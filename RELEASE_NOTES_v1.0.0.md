@@ -4,9 +4,9 @@
 Windows 11 24H2.
 
 - **File:** `BlitzOS_v1.0.0.apbx` (6.7 MB)
-- **SHA-256:** `C9169760F7F27E1251C9784E3C9DE68C52B35E4913CC9C03D65DC59779F389D9`
+- **SHA-256:** `98D1CF47A163AB0E0374C881C801F1E55B7152AE43939D97CBE7DB28D2FCB963`
 - **Licence:** GPL-3.0
-- **Based on:** AtlasOS 0.4.1 (see `NOTICE`)
+- **Base:** GPL-3.0 upstream 0.4.1 (see `NOTICE`)
 
 ## Requirements
 
@@ -38,8 +38,8 @@ The playbook does not ship Windows and does not touch activation.
   folder icon, OEM information.
 - Leaves a `Blitz` folder on the desktop where every change can be toggled back.
 
-No tweak, service or policy was changed beyond rebranding compared with
-AtlasOS 0.4.1. Full list in `CHANGES.md`.
+No tweak, service or policy was changed beyond rebranding compared with the
+upstream 0.4.1 release. Full list in `CHANGES.md`.
 
 ## Verify
 
@@ -64,5 +64,5 @@ The value must match the SHA-256 above and `SHA256SUMS.txt`.
 - YouTube: https://youtube.com/@developerruntime
 - Instagram: https://www.instagram.com/aditya.gg13
 
-BlitzOS is not affiliated with Microsoft or the AtlasOS project. "Windows" is a
-trademark of Microsoft Corporation.
+BlitzOS is not affiliated with Microsoft. "Windows" is a trademark of Microsoft
+Corporation.
