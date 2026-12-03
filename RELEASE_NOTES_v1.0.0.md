@@ -4,7 +4,7 @@
 Windows 11 24H2.
 
 - **File:** `BlitzOS_v1.0.0.apbx` (6.7 MB)
-- **SHA-256:** `27833B2FC829FBBAA8B6AFDBF0D026E60804F61855D59D0AB39CBF0AD44EB5C1`
+- **SHA-256:** `C9169760F7F27E1251C9784E3C9DE68C52B35E4913CC9C03D65DC59779F389D9`
 - **Licence:** GPL-3.0
 - **Based on:** AtlasOS 0.4.1 (see `NOTICE`)
 
@@ -62,6 +62,7 @@ The value must match the SHA-256 above and `SHA256SUMS.txt`.
 - Source: https://github.com/adityagg13/BlitzOS
 - Discord: https://discord.gg/gtjEQ3BHav
 - YouTube: https://youtube.com/@developerruntime
+- Instagram: https://www.instagram.com/aditya.gg13
 
 BlitzOS is not affiliated with Microsoft or the AtlasOS project. "Windows" is a
 trademark of Microsoft Corporation.

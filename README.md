@@ -113,3 +113,6 @@ BlitzOS is a **modification**, not a Windows distribution.
 | Download | `https://github.com/adityagg13/BlitzOS/releases/latest` |
 | Discord | `https://discord.gg/gtjEQ3BHav` |
 | YouTube | `https://youtube.com/@developerruntime` |
+| Instagram | `https://www.instagram.com/aditya.gg13` |
+
+The playbook's `Blitz` desktop folder links to these four plus the GitHub repo.

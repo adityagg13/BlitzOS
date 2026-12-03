@@ -17,6 +17,8 @@ param(
     [string]$Root = (Split-Path -Parent $PSScriptRoot),
     [string]$Discord = 'https://discord.gg/gtjEQ3BHav',
     [string]$YouTube = 'https://youtube.com/@developerruntime',
+    [string]$Instagram = 'https://www.instagram.com/aditya.gg13',
+    [string]$GitHub = 'https://github.com/adityagg13/BlitzOS',
     [string]$Version = '1.0.0'
 )
 
@@ -170,7 +172,7 @@ $repl = @{
 }
 foreach ($k in $repl.Keys) { $conf = [regex]::Replace($conf, $k, $repl[$k]) }
 
-# no website, repo or docs site yet: drop those manifest entries entirely
+# no website or install guide: drop those manifest entries entirely
 foreach ($el in 'InstallGuide', 'Git', 'Website') {
     $conf = [regex]::Replace($conf, "\s*<$el>.*?</$el>", '')
 }
@@ -286,8 +288,10 @@ if ($ack) {
 $desktop = Get-ChildItem $pb -Recurse -Directory -Filter '*Desktop' | Select-Object -First 1
 if ($desktop) {
     $urlMap = [ordered]@{
-        'Discord' = $Discord
-        'YouTube' = $YouTube
+        'Discord'   = $Discord
+        'YouTube'   = $YouTube
+        'Instagram' = $Instagram
+        'GitHub'    = $GitHub
     }
     foreach ($k in $urlMap.Keys) {
         $p = Join-Path $desktop.FullName "Blitz $k.url"
@@ -312,8 +316,10 @@ that ship next to it.
 
 - Build: ``.\build.ps1`` from the repository root
 - Identity: BlitzOS 1.0.0 - builds 19045 (Windows 10 22H2) and 26100 (Windows 11 24H2)
-- Community: https://discord.gg/gtjEQ3BHav
-- Video: https://youtube.com/@developerruntime
+- Community: $Discord
+- Video: $YouTube
+- Instagram: $Instagram
+- Source: $GitHub
 
 GPL-3.0. See ``../LICENSE`` and ``../NOTICE`` in the repository root.
 "@ -replace "`r`n", "`n"
