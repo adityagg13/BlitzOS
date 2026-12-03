@@ -74,10 +74,9 @@ Rebuild is quick (~30 s). The brand kit is regenerated each time from
 `tools/make-assets.ps1`, so if you edit that script your wallpaper/logo changes
 land on the next build.
 
-To change the Discord invite or the YouTube channel, edit the `param` block at the
-top of `tools/rebrand.ps1` (and the matching links in `site/index.html`), then
-run `.\build.ps1 -Fresh`. There is no website, repo or docs URL in the playbook
-yet - the "Learn more" buttons point at the Discord server.
+To change the Discord invite, YouTube channel, Instagram profile or GitHub repo,
+edit the `param` block at the top of `tools/rebrand.ps1`, then run
+`.\build.ps1 -Fresh`. The "Learn more" buttons point at the Discord server.
 
 ### Verify a download
 
@@ -113,4 +112,3 @@ reinstall Windows. There is no in-place revert - same as AtlasOS.
 | `SECURITY.md` | How to report a vulnerability |
 | `TESTING.md` | First-install checklist for both Windows builds |
 | `NOTICE` | Attribution and third-party licences |
-| `site/README.md` | Landing page structure and deploy steps |

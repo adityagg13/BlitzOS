@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://adityagg13.github.io/BlitzOS/sitemap.xml
-
-# BlitzOS - static site

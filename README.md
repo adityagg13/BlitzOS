@@ -52,26 +52,6 @@ See [DOCS.md](DOCS.md) for details, or
 
 ---
 
-## Website
-
-**Live:** https://adityagg13.github.io/BlitzOS/
-
-`site/` is a static landing page — no framework, no build step, no third-party
-calls. GitHub Actions deploys it to Pages on every push that touches `site/`.
-
-```powershell
-# no Python needed: tiny local server, opens http://localhost:8080
-powershell -ExecutionPolicy Bypass -File .\tools\serve-site.ps1
-```
-
-Or any static server, e.g. `python -m http.server 8080 --directory site`.
-
-Contents: hero with a live playbook mockup, what-it-changes cards, install
-steps, switchable module list, wallpaper gallery, stats, FAQ, download card.
-Details and deploy steps in [site/README.md](site/README.md).
-
----
-
 ## Build from source
 
 Everything is reproducible from this repository.
@@ -97,10 +77,8 @@ manual so the notes and hash always match the file you tested.
 atlas-src/          pristine AtlasOS v0.4.1 (reference, untouched)
 blitz/              working fork that gets built
 branding/           logo.svg, PNG marks, wallpapers, OEM logo
-site/               static landing page (GitHub Pages ready)
 tools/make-assets.ps1   regenerates the whole brand kit with GDI+
 tools/rebrand.ps1       applies the BlitzOS identity to blitz/
-tools/serve-site.ps1    local static server for site/ (no Python needed)
 dist/               release artifacts (`.apbx` + `SHA256SUMS.txt`)
 ```
 
@@ -131,11 +109,7 @@ BlitzOS is a **modification**, not a Windows distribution.
 
 | Thing | Value |
 |---|---|
-| Website | `https://adityagg13.github.io/BlitzOS/` |
 | Source | `https://github.com/adityagg13/BlitzOS` |
 | Download | `https://github.com/adityagg13/BlitzOS/releases/latest` |
 | Discord | `https://discord.gg/gtjEQ3BHav` |
 | YouTube | `https://youtube.com/@developerruntime` |
-
-The playbook's "Learn more" buttons still open Discord. Once a custom domain is
-live, point them at the site in `tools/rebrand.ps1` (`$Website`) and rebuild.

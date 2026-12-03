@@ -10,7 +10,7 @@ something you have not tested on a clean Windows install.
   same terms as the rest of the project. See [LICENSE](LICENSE).
 - **No ISO, no binaries of Windows.** The deliverable is an AME Wizard
   playbook (`.apbx`). Do not add Windows images, activation tools or cracks.
-- **No telemetry or phone-home.** The playbook and the site must work offline.
+- **No telemetry or phone-home.** The playbook must work offline.
 - **Keep it reversible.** Every tweak should have a way back in the `Blitz`
   folder after install.
 
@@ -21,7 +21,6 @@ something you have not tested on a clean Windows install.
 | Branding (name, colours, assets) | `tools/make-assets.ps1`, `tools/rebrand.ps1` |
 | Tweaks / modules | `blitz/src/playbook/Configuration/` |
 | Manifest, requirements, options | `blitz/src/playbook/playbook.conf` |
-| Landing page | `site/` |
 | Docs | `README.md`, `DOCS.md`, `CHANGES.md` |
 
 `atlas-src/` and `blitz/` are generated working copies. Edit the generators

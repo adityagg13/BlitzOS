@@ -14,8 +14,8 @@ BlitzOS is a fork of [AtlasOS](https://github.com/Atlas-OS/Atlas) `v0.4.1`
 | UniqueId | `00000000-0000-4000-6174-6c6173203a33` | new, deterministic per version (`8A0658D9-68BB-5F5A-A10F-1E1D285B6516`) |
 | Website | `atlasos.net` | removed - no site published |
 | Install guide | `docs.atlasos.net/...` | removed - "Learn more" points at Discord |
-| Git | `Atlas-OS/Atlas` | removed - no public repo yet |
-| Links kept | Discord, GitHub (upstream) | Discord invite + YouTube channel |
+| Git | `Atlas-OS/Atlas` | `adityagg13/BlitzOS` |
+| Links kept | Discord, GitHub (upstream) | Discord, YouTube, Instagram, GitHub |
 
 ## Filesystem
 

@@ -60,7 +60,6 @@ The value must match the SHA-256 above and `SHA256SUMS.txt`.
 
 - Download: https://github.com/adityagg13/BlitzOS/releases/latest
 - Source: https://github.com/adityagg13/BlitzOS
-- Website: https://adityagg13.github.io/BlitzOS/
 - Discord: https://discord.gg/gtjEQ3BHav
 - YouTube: https://youtube.com/@developerruntime
 

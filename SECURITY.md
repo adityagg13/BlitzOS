@@ -33,7 +33,6 @@ In scope:
 
 - the playbook itself (`blitz/src/playbook/`)
 - the build scripts (`build.ps1`, `tools/`)
-- the website (`site/`)
 
 Out of scope:
 

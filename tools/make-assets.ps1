@@ -455,24 +455,4 @@ New-Wallpaper 3840 2160 (Join-Path $wpDir 'blitz-rings-light.png') 'rings' $true
 New-Wallpaper 3840 2160 (Join-Path $wpDir 'blitz-solid.png')       'solid' $false
 New-Lockscreen (Join-Path $wpDir 'lockscreen.png')
 
-Write-Host 'Web extras' -ForegroundColor Cyan
-$siteDir = Join-Path $Root 'site'
-if (Test-Path $siteDir) {
-    $og = Join-Path $siteDir 'assets\img\og.png'
-    New-SocialCard $og | Out-Null
-    Copy-Item $og (Join-Path $brandDir 'og.png') -Force
-
-    $favTmp = Join-Path $brandDir '_fav'
-    New-Item -ItemType Directory -Force -Path $favTmp | Out-Null
-    $favFrames = foreach ($s in 16, 32, 48) {
-        $p = Join-Path $favTmp "$s.png"
-        New-AppIcon $s $p | Out-Null
-        @{ Size = $s; Path = $p }
-    }
-    Save-Ico $favFrames (Join-Path $siteDir 'favicon.ico')
-    Remove-Item $favTmp -Recurse -Force
-} else {
-    Write-Host '  site/ not found, skipping web extras'
-}
-
 Write-Host 'Done.' -ForegroundColor Green
